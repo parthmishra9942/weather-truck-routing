@@ -2,6 +2,16 @@
 
 React + Django app that compares three truck routes by forecast weather, load weight and travel time.
 
+**Live demo:** https://weather-truck-routing-f2d2.onrender.com (free hosting, so the first load can be slow)
+
+![The planner showing a trip from Casper to Amarillo](docs/screenshot.jpg)
+
+## Features
+- Three routes with the recommended one explained in plain words.
+- The chosen route is coloured stretch by stretch with its risk level.
+- A 0-48 hour slider with play, moving the truck along the route over the weather heatmap.
+- Checkpoint table: select a row to fly to that point.
+
 ## Run locally
     cd frontend && npm install && npm run build
     cd ../backend && pip install -r requirements.txt && python manage.py runserver

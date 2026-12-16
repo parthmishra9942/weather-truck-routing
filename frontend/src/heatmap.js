@@ -4,7 +4,7 @@ import L from 'leaflet';
 
 const WIDTH = 320;
 const RADIUS = 0.011; // reach of one point, in web-mercator units at zoom 0 divided by 256
-const STOPS = [[0, [46, 158, 79]], [0.45, [226, 177, 0]], [0.64, [232, 113, 10]], [0.82, [210, 59, 47]], [1, [107, 27, 140]]];
+const STOPS = [[0, [34, 197, 94]], [0.45, [250, 204, 21]], [0.64, [251, 146, 60]], [0.82, [239, 68, 68]], [1, [217, 70, 239]]];
 
 export function colour(value) {
   const i = Math.max(1, STOPS.findIndex(([at]) => at >= value));
@@ -68,7 +68,8 @@ export function render(field, hour) {
       weight += w;
     }
     const [r, g, b] = colour(total / weight);
-    image.data.set([r, g, b, Math.round(alpha * 140)], offset);
+    const value = total / weight;
+    image.data.set([r, g, b, Math.round(alpha * (70 + 130 * value))], offset);
   }
   context.putImageData(image, 0, 0);
   return canvas.toDataURL();
